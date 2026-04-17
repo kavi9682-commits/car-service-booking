@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-11tbewtn%c^ji+rc_g5sc_j*8_0w+6b1ah9(h9nfrgtf7ff66e"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['car-service-booking-1.onrender.com']
 
 
 # Application definition
@@ -42,6 +42,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -73,17 +74,37 @@ WSGI_APPLICATION = "car_service.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": "car_service_db",
-        "USER": "root",
-        "PASSWORD":"kingofkow95",
-        "HOST": "localhost",
-        "PORT": "3306",
-    }
-}
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.mysql",
+#         "NAME": "car_service_db",
+#         "USER": "root",
+#         "PASSWORD":"kingofkow95",
+#         "HOST": "localhost",
+#         "PORT": "3306",
+#     }
+# }
 
+import os
+import dj_database_url
+
+if os.environ.get("DATABASE_URL"):
+    # Production (Render PostgreSQL)
+    DATABASES = {
+        'default': dj_database_url.config()
+    }
+else:
+    # Local (MySQL)
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "car_service_db",
+            "USER": "root",
+            "PASSWORD": "kingofkow95",
+            "HOST": "localhost",
+            "PORT": "3306",
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
@@ -119,8 +140,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [BASE_DIR / 'main/static']
 
 TEMPLATES[0]['DIRS'] = [BASE_DIR / 'main/templates']
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')

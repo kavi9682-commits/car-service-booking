@@ -1,0 +1,26 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<h2>Book Service</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Service:</label>
+    <select name="service">
+        {% for service in services %}
+        <option value="{{ service.id }}">
+            {{ service.name }} - ₹{{ service.price }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Date:</label>
+    <input type="date" name="date" required>
+
+    <label>Time:</label>
+    <input type="time" name="time" required>
+
+    <button type="submit">Book Appointment</button>
+</form>
+{% endblock %}

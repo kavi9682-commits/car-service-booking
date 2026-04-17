@@ -1,0 +1,32 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<h2>My Bookings</h2>
+
+<table>
+    <tr>
+        <th>Service</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Bill</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.service.name }}</td>
+        <td>{{ booking.date }}</td>
+        <td>{{ booking.time }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+        {% if booking.status == "Completed" %}
+            <a href="/download-bill/{{ booking.id }}/">Download</a>
+        {% else %}
+            Not Available
+        {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

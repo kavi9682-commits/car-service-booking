@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-11tbewtn%c^ji+rc_g5sc_j*8_0w+6b1ah9(h9nfrgtf7ff66e"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['car-service-booking-1.onrender.com']
 
